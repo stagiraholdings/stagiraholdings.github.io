@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boroughs Web Co — Websites &amp; AI for Businesses</title>
+<meta name="description" content="Boroughs Web Co builds modern websites that show up on Google, with online bookings and a 24/7 AI assistant for small businesses. Free preview before you pay.">
+<meta property="og:title" content="Boroughs Web Co — Websites & AI for Businesses">
+<meta property="og:description" content="Modern websites, Google visibility, online bookings and a 24/7 AI assistant. See your free preview before you pay.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, clean, local-but-worldwide agency; Apple-like restraint
+   IDEA: a subway map of a business going online — each service is a coloured line stop
+   PICTURE: a phone and laptop showing a live client site, floating over a dark grid with subway-dot route
+   COLOUR and TYPE: near-black ground, white ink, six subway dots as accents, blue CTA; Inter 800 headlines
+   LAYOUT: centered hero + device scene, services grid, steps, pricing, we-buy-houses band, booking form, footer */
+:root{color-scheme:dark;--bg:#0a0a0c;--bg2:#121216;--card:#17171c;--line:#26262d;--ink:#f5f5f7;--soft:#a1a1aa;--blue:#2f6bff;--r:#ee352e;--b:#0039a6;--g:#00933c;--y:#fccc0a;--p:#b933ad;--o:#ff6319}
+:root[data-theme=light]{color-scheme:light;--bg:#ffffff;--bg2:#f5f5f7;--card:#ffffff;--line:#e5e5ea;--ink:#1d1d1f;--soft:#5f5f66}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,-apple-system,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,52px);font-weight:800}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.dots{display:inline-flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%;display:block}
+.d1{background:var(--r)}.d2{background:var(--b)}.d3{background:var(--g)}.d4{background:var(--y)}.d5{background:var(--p)}.d6{background:var(--o)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--blue);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.lead{color:var(--soft);font-size:clamp(17px,1.8vw,20px);max-width:40em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;color:var(--ink);text-decoration:none;font-size:18px}
+.brand .dots i{width:9px;height:9px}.brand .dots{gap:4px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--soft);text-decoration:none;font-size:14px;font-weight:500}nav ul a:hover{color:var(--ink)}
+.right{display:flex;gap:8px;align-items:center}
+.lang{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer}
+.right .btn{min-height:40px;padding:0 18px;font-size:14px}
+@media(max-width:820px){nav ul{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><span class="dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><i class="d5"></i><i class="d6"></i></span>Boroughs Web Co</a>
+  <ul><li><a href="#servicios" data-t="nav1">Servicios</a></li><li><a href="#precios" data-t="nav2">Precios</a></li><li><a href="#pagar" data-t="nav6">Pagar</a></li><li><a href="#faq" data-t="nav7">Preguntas</a></li><li><a href="#cita" data-t="nav4">Contacto</a></li></ul>
+  <div class="right"><button class="lang" id="lang" type="button" aria-label="Cambiar idioma">EN</button><a class="btn" href="#cita" data-t="navcta">Pide tu cita</a></div>
+</div></nav>
+
+<style>
+.hero{text-align:center;position:relative;overflow:hidden;background:radial-gradient(900px 480px at 75% 0%,rgba(47,107,255,.22),transparent 60%),radial-gradient(700px 420px at 10% 100%,rgba(185,51,173,.18),transparent 60%),var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;pointer-events:none}
+:root[data-theme=light] .hero::before{background-image:linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.05) 1px,transparent 1px)}
+.hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--soft)}
+.hero h1{font-size:clamp(44px,8vw,96px);font-weight:800;letter-spacing:-.045em;line-height:.98;max-width:12em}
+.grad{background:linear-gradient(90deg,#4d7cff,#b933ad 55%,#ff6319);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.scene{width:100%;max-width:980px;margin-top:28px}
+.scene svg{width:100%;height:auto;display:block}
+.float{animation:fl 6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}
+</style>
+<header class="hero band" id="top"><div class="wrap">
+  <span class="pill"><span class="dots"><i class="d1"></i><i class="d3"></i><i class="d4"></i></span><span data-t="pill">🌎 Worldwide · Muestra gratis</span></span>
+  <h1><span data-t="h1a">Tu negocio,</span> <span class="grad" data-t="h1b">en internet de verdad.</span></h1>
+  <p class="lead" data-t="lead">Páginas web modernas, que salen en Google, con pedidos y citas en línea, y un asistente con IA que contesta a tus clientes las 24 horas.</p>
+  <div class="ctas"><a class="btn" href="#cita" data-t="cta1">Quiero mi muestra gratis</a><a class="btn alt" href="#servicios" data-t="cta2">Ver servicios</a></div>
+  <div class="scene">
+    <svg viewBox="0 0 980 470" role="img" aria-label="Laptop y celular mostrando la página web de un negocio, conectados por una ruta de puntos de colores">
+      <defs>
+        <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2550"/><stop offset="1" stop-color="#2a1236"/></linearGradient>
+        <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a42"/><stop offset="1" stop-color="#1c1c22"/></linearGradient>
+      </defs>
+      <path d="M40 420 C 200 300, 330 470, 490 380 S 790 300, 940 400" fill="none" stroke="#2f2f38" stroke-width="10" stroke-linecap="round"/>
+      <g><circle cx="60" cy="408" r="13" fill="#ee352e"/><circle cx="250" cy="362" r="13" fill="#fccc0a"/><circle cx="490" cy="380" r="13" fill="#00933c"/><circle cx="720" cy="340" r="13" fill="#b933ad"/><circle cx="925" cy="398" r="13" fill="#ff6319"/></g>
+      <g class="float">
+        <rect x="190" y="40" width="560" height="340" rx="18" fill="url(#body)"/>
+        <rect x="206" y="56" width="528" height="300" rx="8" fill="url(#scr)"/>
+        <rect x="206" y="56" width="528" height="30" rx="8" fill="#0f0f14"/>
+        <circle cx="224" cy="71" r="5" fill="#ee352e"/><circle cx="240" cy="71" r="5" fill="#fccc0a"/><circle cx="256" cy="71" r="5" fill="#00933c"/>
+        <rect x="300" y="64" width="300" height="14" rx="7" fill="#22222a"/>
+        <rect x="240" y="120" width="250" height="26" rx="6" fill="#f5f5f7"/>
+        <rect x="240" y="156" width="200" height="26" rx="6" fill="#7c9bff"/>
+        <rect x="240" y="198" width="220" height="10" rx="5" fill="#8c8c99"/><rect x="240" y="216" width="190" height="10" rx="5" fill="#8c8c99"/>
+        <rect x="240" y="246" width="128" height="36" rx="18" fill="#2f6bff"/>
+        <rect x="530" y="112" width="170" height="210" rx="14" fill="#2a2a36"/>
+        <circle cx="615" cy="190" r="46" fill="#3b3b4a"/><path d="M572 300 q43 -60 86 0z" fill="#3b3b4a"/>
+        <rect x="150" y="380" width="640" height="16" rx="8" fill="#2a2a32"/>
+      </g>
+      <g class="float" style="animation-delay:-2s">
+        <rect x="740" y="130" width="150" height="290" rx="26" fill="#1c1c22" stroke="#3a3a42" stroke-width="4"/>
+        <rect x="752" y="150" width="126" height="250" rx="16" fill="#f5f5f7"/>
+        <rect x="764" y="168" width="70" height="10" rx="5" fill="#1d1d1f"/>
+        <rect x="764" y="194" width="100" height="56" rx="10" fill="#e5e5ea"/>
+        <rect x="764" y="262" width="84" height="26" rx="13" fill="#e5e5ea"/>
+        <rect x="780" y="300" width="84" height="26" rx="13" fill="#2f6bff"/>
+        <rect x="764" y="338" width="70" height="26" rx="13" fill="#e5e5ea"/>
+        <circle cx="815" cy="384" r="7" fill="#00933c"/>
+      </g>
+    </svg>
+  </div>
+</div></header>
+
+<style>
+.svc{background:var(--bg2)}
+.svc .head{max-width:760px;margin-bottom:40px}
+.svc .head p{margin:14px 0 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.card h3{font-size:22px;font-weight:700}
+.card p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="svc band" id="servicios"><div class="wrap">
+  <div class="head"><h2 data-t="s_h">Todo lo que tu negocio necesita en internet.</h2><p class="lead" data-t="s_p">Hecho a la medida de tu negocio, listo en días, no en meses.</p></div>
+  <div class="grid">
+    <article class="card"><span class="ic" style="background:rgba(238,53,46,.15)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ee352e" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg></span><h3 data-t="c1h">Página web moderna</h3><p data-t="c1p">Diseño limpio que se ve perfecto en el celular, con tus fotos, tus servicios y tu información.</p></article>
+    <article class="card"><span class="ic" style="background:rgba(47,107,255,.15)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4d7cff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><h3 data-t="c2h">Que te encuentren en Google</h3><p data-t="c2p">Te ponemos en Google y Google Maps para que los clientes de tu zona lleguen a ti.</p></article>
+    <article class="card"><span class="ic" style="background:rgba(0,147,60,.15)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00933c" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3 data-t="c3h">Pedidos y citas en línea</h3><p data-t="c3p">Tus clientes ordenan o reservan desde tu página, sin tener que llamarte.</p></article>
+    <article class="card"><span class="ic" style="background:rgba(185,51,173,.15)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c74fc0" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg></span><h3 data-t="c4h">Asistente con IA 24/7</h3><p data-t="c4p">Contesta mensajes, responde preguntas y agenda citas por ti, aunque estés durmiendo.</p></article>
+  </div>
+</div></section>
+
+<style>
+.steps .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:start}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.steps li i{width:16px;height:16px;border-radius:50%;margin-top:6px}
+.steps li b{display:block;font-size:19px;letter-spacing:-.01em}
+.steps li span{color:var(--soft);font-size:15px}
+@media(max-width:820px){.steps .wrap{grid-template-columns:1fr}}
+</style>
+<section class="steps band"><div class="wrap">
+  <div><h2 data-t="st_h">Así de fácil.</h2><p class="lead" data-t="st_p" style="margin-top:14px">Ves tu página antes de pagar un centavo.</p></div>
+  <ol>
+    <li><i class="d1"></i><div><b data-t="st1h">Hablamos</b><span data-t="st1p">Me cuentas de tu negocio por mensaje, llamada o en persona.</span></div></li>
+    <li><i class="d4"></i><div><b data-t="st2h">Te hago una muestra gratis</b><span data-t="st2p">En pocos días ves cómo se vería tu página, sin compromiso.</span></div></li>
+    <li><i class="d3"></i><div><b data-t="st3h">La publicamos</b><span data-t="st3p">Con tu dominio, en Google y lista para recibir clientes.</span></div></li>
+  </ol>
+</div></section>
+
+<style>
+.price{background:var(--bg2)}
+.price .head{text-align:center;max-width:720px;margin:0 auto 40px}
+.price .head p{margin:14px auto 0}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.plan .pick{margin-top:auto;padding-top:14px}.plan .pick .btn{width:100%}
+@media(max-width:1100px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.plans,.extras{grid-template-columns:1fr}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:10px;position:relative}
+.plan.top{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.plan .tag{position:absolute;top:-12px;left:24px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+.plan h3{font-size:20px;font-weight:700}
+.amt{font-size:clamp(40px,5vw,52px);font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.amt small{font-size:16px;font-weight:600;color:var(--soft);letter-spacing:0}
+.plan ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:var(--soft);font-size:15px}
+.plan li::before{content:"✓";color:var(--g);font-weight:800;margin-right:8px}
+.price .note{text-align:center;color:var(--soft);font-size:14px;margin-top:22px}
+@media(max-width:900px){.plans{grid-template-columns:1fr}}
+</style>
+<section class="price band" id="precios"><div class="wrap">
+  <div class="head"><h2 data-t="p_h">Precios claros. Pago en cuotas.</h2><p class="lead" data-t="p_p">Sin sorpresas. Te digo el precio exacto antes de empezar.</p></div>
+  <div class="plans">
+    <div class="plan"><h3 data-t="k1h">Básica</h3><div class="amt">$500</div><ul><li data-t="k1a">Página de una sección</li><li data-t="k1b">Lista para celular</li><li data-t="k1c">Botón de llamar y WhatsApp</li><li data-t="k1d">Lista en 5 días</li></ul><div class="pick"><a class="btn alt" href="#cita" onclick="pick('web','Básica $500')" data-t="kbtn1">Escoger</a></div></div>
+    <div class="plan top"><span class="tag" data-t="p1tag">Más pedido</span><h3 data-t="k2h">Profesional</h3><div class="amt">$1,000</div><ul><li data-t="k2a">Hasta 5 páginas</li><li data-t="k2b">En Google y Google Maps</li><li data-t="k2c">Formulario de contacto</li><li data-t="k2d">Galería de fotos</li></ul><div class="pick"><a class="btn" href="#cita" onclick="pick('web','Profesional $1,000')" data-t="kbtn2">Escoger</a></div></div>
+    <div class="plan"><h3 data-t="k3h">Premium</h3><div class="amt">$1,500</div><ul><li data-t="k3a">Todo lo de Profesional</li><li data-t="k3b">Citas o pedidos en línea</li><li data-t="k3c">Reseñas de Google en tu página</li><li data-t="k3d">Bilingüe español e inglés</li></ul><div class="pick"><a class="btn alt" href="#cita" onclick="pick('web','Premium $1,500')" data-t="kbtn3">Escoger</a></div></div>
+    <div class="plan"><h3 data-t="k4h">Completa</h3><div class="amt">$2,500</div><ul><li data-t="k4a">Todo lo de Premium</li><li data-t="k4b">Tienda o cobros con tarjeta</li><li data-t="k4c">Asistente con IA instalado</li><li data-t="k4d">3 meses de mantenimiento</li></ul><div class="pick"><a class="btn alt" href="#cita" onclick="pick('web','Completa $2,500')" data-t="kbtn4">Escoger</a></div></div>
+  </div>
+  <div class="extras">
+    <div class="plan"><h3 data-t="p2h">Asistente con IA</h3><div class="amt">$300<small data-t="mo">/mes</small></div><ul><li data-t="p2a">Contesta mensajes 24/7</li><li data-t="p2b">Agenda citas solo</li><li data-t="p2c">Responde preguntas de tus clientes</li></ul></div>
+    <div class="plan"><h3 data-t="p3h">Mantenimiento</h3><div class="amt">$49<small data-t="mo2">/mes</small></div><ul><li data-t="p3a">Cambios y actualizaciones</li><li data-t="p3b">Hosting y seguridad</li><li data-t="p3c">Soporte cuando lo necesites</li></ul></div>
+  </div>
+  <p class="note" data-t="p_note">Todas se pueden pagar en cuotas. ¿Quieres cobrar con tarjeta en las páginas Básica a Premium? Lo configuramos por $200 adicionales.</p>
+</div></section>
+
+<style>
+.pay .head{text-align:center;max-width:760px;margin:0 auto 36px}
+.pay .head p{margin:14px auto 0}
+.paygrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.pcard h3{font-size:19px;font-weight:700}
+.pcard .amt{font-size:clamp(34px,4vw,44px)}
+.pcard .btn{width:100%;background:#00b843}
+.pcard .btn.alt{background:transparent}
+.pcard small{color:var(--soft);font-size:13px}
+.payalt{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.payalt div{border:1px solid var(--line);border-radius:16px;padding:14px 18px;background:var(--card);font-weight:600}
+.payalt small{display:block;color:var(--soft);font-weight:500;font-size:13px}
+.pay .note{text-align:center;color:var(--soft);font-size:14px;margin-top:18px}
+@media(max-width:1100px){.paygrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.paygrid{grid-template-columns:1fr}}
+</style>
+<section class="pay band" id="pagar"><div class="wrap">
+  <div class="head"><h2 data-t="pay_h">Nosotros creamos tu página web.</h2><p class="lead" data-t="pay_p">¿Ya viste tu muestra y te gustó? Escoge tu paquete y paga aquí mismo. Empiezas con la mitad y el resto cuando tu página esté lista.</p></div>
+  <div class="paygrid">
+    <div class="pcard"><h3 data-t="k1h">Básica</h3><div class="amt">$500</div><a class="btn" href="https://cash.app/$DanielDeAlba7/250" target="_blank" rel="noopener" data-t="pd1">Pagar mitad · $250</a><a class="btn alt" href="https://cash.app/$DanielDeAlba7/500" target="_blank" rel="noopener" data-t="pf1">Pagar todo · $500</a></div>
+    <div class="pcard"><h3 data-t="k2h">Profesional</h3><div class="amt">$1,000</div><a class="btn" href="https://cash.app/$DanielDeAlba7/500" target="_blank" rel="noopener" data-t="pd2">Pagar mitad · $500</a><a class="btn alt" href="https://cash.app/$DanielDeAlba7/1000" target="_blank" rel="noopener" data-t="pf2">Pagar todo · $1,000</a></div>
+    <div class="pcard"><h3 data-t="k3h">Premium</h3><div class="amt">$1,500</div><a class="btn" href="https://cash.app/$DanielDeAlba7/750" target="_blank" rel="noopener" data-t="pd3">Pagar mitad · $750</a><a class="btn alt" href="https://cash.app/$DanielDeAlba7/1500" target="_blank" rel="noopener" data-t="pf3">Pagar todo · $1,500</a></div>
+    <div class="pcard"><h3 data-t="k4h">Completa</h3><div class="amt">$2,500</div><a class="btn" href="https://cash.app/$DanielDeAlba7/1250" target="_blank" rel="noopener" data-t="pd4">Pagar mitad · $1,250</a><a class="btn alt" href="https://cash.app/$DanielDeAlba7/2500" target="_blank" rel="noopener" data-t="pf4">Pagar todo · $2,500</a></div>
+  </div>
+  <div class="payalt"><div>Cash App<small>$DanielDeAlba7</small></div><div>Zelle<small>929-236-7240</small></div></div>
+  <p class="note" data-t="pay_note">Después de pagar, mándame un texto al (201) 456-4264 con el nombre de tu negocio y empiezo tu página ese mismo día.</p>
+</div></section>
+
+<style>
+.house{background:linear-gradient(135deg,#0b3d1f,#0a0a0c 70%);color:#f5f5f7}
+.house .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.house p{color:#c7c7cc}
+.house ul{list-style:none;padding:0;margin:18px 0 26px;display:grid;gap:10px}
+.house li{display:flex;gap:12px;align-items:center;font-weight:600}
+.house li i{width:12px;height:12px;border-radius:50%;background:#00c853;flex:none}
+.house svg{width:100%;height:auto}
+.house .btn.alt{color:#f5f5f7;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+.sellchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.sellchips a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#f5f5f7;text-decoration:none;font-weight:600;font-size:15px}
+.sellchips a:hover{background:rgba(255,255,255,.16)}
+.buyers{background:var(--bg2)}
+.buyers .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.buyers .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.buyers .stats div{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}
+.buyers .stats b{display:block;font-size:22px;letter-spacing:-.02em}
+.buyers .stats span{color:var(--soft);font-size:13px}
+@media(max-width:820px){.buyers .wrap{grid-template-columns:1fr}}
+@media(max-width:820px){.house .wrap{grid-template-columns:1fr}}
+</style>
+
+<style>
+.faq{background:var(--bg2)}
+.faq .wrap{max-width:860px}
+.faq h2{margin-bottom:28px}
+.faq details{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:0 22px;margin-bottom:12px}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;padding:20px 0;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;color:var(--soft);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 20px;color:var(--soft)}
+</style>
+<section class="faq band" id="faq"><div class="wrap">
+  <h2 data-t="q_h">Preguntas frecuentes</h2>
+  <details><summary data-t="q1">¿Cuánto tarda mi página?</summary><p data-t="a1">La muestra gratis está lista en 2 a 3 días. Cuando la apruebas, la página Básica sale en unos 5 días y las más grandes en 1 a 2 semanas.</p></details>
+  <details><summary data-t="q2">¿Tengo que pagar antes de ver algo?</summary><p data-t="a2">No. Primero ves tu muestra gratis. Si te gusta, pagas la mitad para empezar y el resto cuando tu página esté lista.</p></details>
+  <details><summary data-t="q3">¿Incluye el dominio y el hosting?</summary><p data-t="a3">Te ayudo a conseguir tu dominio (tunegocio.com) y a publicarla. El dominio cuesta unos $15 al año y es tuyo. El hosting y los cambios están incluidos en el plan de mantenimiento de $49 al mes.</p></details>
+  <details><summary data-t="q4">¿Trabajan con negocios fuera de Nueva York?</summary><p data-t="a4">Sí. Trabajamos con negocios en todo Estados Unidos y en otros países. Todo se hace por teléfono, texto o email.</p></details>
+  <details><summary data-t="q5">¿Puedo hacer cambios después?</summary><p data-t="a5">Claro. Con el mantenimiento mensual te hago los cambios que necesites. Sin plan, cada cambio se cotiza aparte.</p></details>
+  <details><summary data-t="q6">¿Cómo puedo pagar?</summary><p data-t="a6">Por Cash App o Zelle, en la sección de Pagar de esta página. Puedes empezar con la mitad.</p></details>
+</div></section>
+
+<style>
+.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:start}
+.contact{display:grid;gap:12px;margin-top:24px}
+.contact a,.contact div{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600}
+.contact small{display:block;color:var(--soft);font-weight:500;font-size:13px}
+form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:16px Inter,sans-serif;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);width:100%}
+textarea{resize:vertical;min-height:90px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.sendrow{display:flex;flex-wrap:wrap;gap:10px}
+.out{display:none;border:1px dashed var(--line);border-radius:14px;padding:14px;font-size:14px;color:var(--soft);white-space:pre-wrap}
+.out.on{display:block}
+.err{color:#ff6b6b;font-size:14px;min-height:1.2em;margin:0}
+@media(max-width:860px){.book .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+</style>
+<section class="book band" id="cita"><div class="wrap">
+  <div>
+    <h2 data-t="b_h">Pide tu cita o tu muestra gratis.</h2>
+    <p class="lead" data-t="b_p" style="margin-top:14px">Llena el formulario y te contesto el mismo día.</p>
+    <div class="contact">
+      <a href="tel:+12014564264"><span class="dots"><i class="d3"></i></span><span><span data-t="callt">Llama o manda texto</span><small>(201) 456-4264</small></span></a>
+      <a href="mailto:danidealba775@gmail.com"><span class="dots"><i class="d2"></i></span><span>Email<small>danidealba775@gmail.com</small></span></a>
+      <a href="https://www.facebook.com/7vnee" target="_blank" rel="noopener"><span class="dots"><i class="d5"></i></span><span>Facebook<small>facebook.com/7vnee</small></span></a>
+    </div>
+  </div>
+  <form id="f" novalidate>
+    <div><span style="font-size:14px;font-weight:600" data-t="f_what">¿Qué necesitas?</span>
+      <div class="chips" id="chips" style="margin-top:8px">
+        <button type="button" data-v="web" aria-pressed="true" data-t="o1">Página web</button>
+        <button type="button" data-v="ia" aria-pressed="false" data-t="o2">Asistente IA</button>
+        <button type="button" data-v="cita" aria-pressed="false" data-t="o3">Una cita</button>
+              </div></div>
+    <div class="row"><label><span data-t="f_name">Nombre</span><input id="nm" autocomplete="name" required></label><label><span data-t="f_phone">Teléfono</span><input id="ph" type="tel" autocomplete="tel" required></label></div>
+    <div class="row"><label><span data-t="f_biz">Negocio o dirección</span><input id="bz"></label><label><span data-t="f_date">Día preferido</span><input id="dt" type="date"></label></div>
+    <label id="exw" hidden><span id="exl"></span><input id="ex"></label>
+    <label><span data-t="f_msg">Cuéntame un poco</span><textarea id="ms"></textarea></label>
+    <p class="err" id="err" aria-live="polite"></p>
+    <div class="sendrow"><a class="btn" id="sms" href="#" data-t="f_sms">Enviar por texto</a><a class="btn alt" id="mail" href="#" data-t="f_mail">Enviar por email</a><button class="btn alt" id="cp" type="button" data-t="f_copy">Copiar</button></div>
+    <div class="out" id="out"></div>
+  </form>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:36px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;color:var(--soft);font-size:14px}
+</style>
+<footer><div class="wrap">
+  <a class="brand" href="#top"><span class="dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><i class="d5"></i><i class="d6"></i></span>Boroughs Web Co</a>
+  <span data-t="foot">Páginas web e IA para negocios · Worldwide · 153 Hazel Street, Paterson, NJ</span>
+</div></footer>
+
+<script>
+{
+const T={en:{nav1:"Services",nav2:"Pricing",nav3:"Sell your house",nav4:"Contact",navcta:"Book a call",pill:"🌎 Worldwide · Free preview",h1a:"Your business,",h1b:"truly online.",lead:"Modern websites that show up on Google, with online orders and bookings, plus an AI assistant that answers your customers 24/7.",cta1:"Get my free preview",cta2:"See services",s_h:"Everything your business needs online.",s_p:"Built around your business, ready in days, not months.",c1h:"Modern website",c1p:"A clean design that looks perfect on phones, with your photos, services and info.",c2h:"Get found on Google",c2p:"We put you on Google and Google Maps so local customers find you.",c3h:"Online orders & bookings",c3p:"Customers order or book from your site without calling you.",c4h:"24/7 AI assistant",c4p:"Answers messages and questions and books appointments for you, even while you sleep.",st_h:"It's that easy.",st_p:"You see your site before you pay a cent.",st1h:"We talk",st1p:"Tell me about your business by message, call or in person.",st2h:"I make you a free preview",st2p:"In a few days you see how your site would look, no strings attached.",st3h:"We launch it",st3p:"On your own domain, on Google and ready for customers.",p_h:"Clear prices. Pay in installments.",p_p:"No surprises. You get the exact price before we start.",p1tag:"Most popular",p1h:"Website",from:"from ",p1a:"Custom design",p1b:"Mobile-ready",p1c:"On Google & Google Maps",p1d:"Pay in installments",p2h:"AI assistant",mo:"/mo",p2a:"Answers messages 24/7",p2b:"Books appointments on its own",p2c:"Answers your customers' questions",p3h:"Maintenance",mo2:"/mo",p3a:"Changes and updates",p3b:"Hosting and security",p3c:"Support when you need it",p_note:"Want to take card payments on your site? We set it up for an extra $200.",h_h:"Want to sell your house fast?",h_p:"We also buy houses for cash in New Jersey and New York, in any condition.",h1:"Cash offer, no obligation",h2:"No repairs or cleaning",h3:"You pick the closing date",h_cta:"Get your offer",sold:"SOLD",b_h:"Book a call or get your free preview.",b_p:"Fill out the form and I'll get back to you the same day.",callt:"Call or text",f_what:"What do you need?",o1:"Website",o2:"AI assistant",o3:"A meeting",o4:"Sell my house",f_name:"Name",f_phone:"Phone",f_biz:"Business or address",f_date:"Preferred day",f_msg:"Tell me a little",f_sms:"Send by text",f_mail:"Send by email",f_copy:"Copy",foot:"Websites & AI for businesses · Worldwide · 153 Hazel Street, Paterson, NJ"}};
+const es={};document.querySelectorAll('[data-t]').forEach(e=>es[e.dataset.t]=e.textContent);T.es=es;
+let L='en';try{L=localStorage.getItem('bwc-lang')||'en'}catch(e){}
+const $=id=>document.getElementById(id);
+Object.assign(T.en,{nav6:"Pay",pay_h:"We build your website.",pay_p:"Saw your preview and liked it? Pick your package and pay right here. Start with half, and pay the rest when your site is ready.",pd1:"Pay half · $250",pf1:"Pay in full · $500",pd2:"Pay half · $500",pf2:"Pay in full · $1,000",pd3:"Pay half · $750",pf3:"Pay in full · $1,500",pd4:"Pay half · $1,250",pf4:"Pay in full · $2,500",pay_note:"After you pay, text me at (201) 456-4264 with your business name and I'll start your site that same day.",nav3:"Sell anything",nav5:"Buyers",k1h:"Basic",k1a:"One-section site",k1b:"Mobile-ready",k1c:"Call and WhatsApp buttons",k1d:"Ready in 5 days",k2h:"Professional",k2a:"Up to 5 pages",k2b:"On Google & Google Maps",k2c:"Contact form",k2d:"Photo gallery",k3h:"Premium",k3a:"Everything in Professional",k3b:"Online bookings or orders",k3c:"Google reviews on your site",k3d:"Bilingual Spanish & English",k4h:"Complete",k4a:"Everything in Premium",k4b:"Online store or card payments",k4c:"AI assistant installed",k4d:"3 months of maintenance",kbtn1:"Choose",kbtn2:"Choose",kbtn3:"Choose",kbtn4:"Choose",p_note:"All plans can be paid in installments. Want card payments on Basic to Premium? We set it up for an extra $200.",h_h:"Sell your house, your car or anything else.",h_p:"We make you a cash offer or find you the buyer. We work with a network of cash buyers ready to close fast.",sc1:"🏠 House",sc2:"🚗 Car",sc3:"🏍️ Motorcycle",sc4:"📦 Something else",h1:"Tell us what you're selling and your asking price",h2:"We make an offer or connect you with a buyer",h3:"Sign the agreement online and you pick the closing date",by_h:"Do you buy property with cash?",by_p:"Join our buyers list and get off-market properties first in New Jersey, New York and beyond.",bs1:"Off-market",bs1p:"Properties you won't see on Zillow",bs2:"Under contract",bs2p:"Signed agreements ready to assign",bs3:"In your area",bs3p:"We only send what you're looking for",by_p2:"Tell us the areas, property type and budget you want, and we'll reach out when we have a deal for you.",by_cta:"Join the buyers list",o5:"Sell my car",o6:"Sell my motorcycle",o7:"Sell something else",o8:"I'm a buyer",ex_web:"Package you're interested in",ex_casa:"Address and asking price",ex_car:"Make, model, year, miles and price",ex_otro:"What you're selling and your price",ex_buy:"Areas, property type and budget",nav7:"FAQ",q_h:"Frequently asked questions",q1:"How long does my website take?",a1:"Your free preview is ready in 2 to 3 days. Once you approve it, a Basic site goes live in about 5 days, and larger sites in 1 to 2 weeks.",q2:"Do I have to pay before I see anything?",a2:"No. You see your free preview first. If you like it, you pay half to start and the rest when your site is ready.",q3:"Are the domain and hosting included?",a3:"I help you get your domain (yourbusiness.com) and publish your site. The domain costs about $15 a year and it's yours. Hosting and updates are included in the $49/month maintenance plan.",q4:"Do you work with businesses outside New York?",a4:"Yes. We work with businesses all over the United States and in other countries. Everything is done by phone, text or email.",q5:"Can I make changes later?",a5:"Of course. With the monthly maintenance plan I make the changes you need. Without a plan, each change is quoted separately.",q6:"How can I pay?",a6:"By Cash App or Zelle, in the Pay section of this page. You can start with half."});
+Object.assign(T.es,{ex_web:'Paquete que te interesa',ex_casa:'Dirección y precio que pides',ex_car:'Marca, modelo, año, millas y precio',ex_otro:'Qué vendes y cuánto pides',ex_buy:'Zonas, tipo de propiedad y presupuesto'});
+const setL=l=>{L=l;document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>{const v=T[l][e.dataset.t];if(v!=null)e.textContent=v});$('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('bwc-lang',l)}catch(e){}exl();build()};
+$('lang').addEventListener('click',()=>setL(L==='es'?'en':'es'));
+let sel='web',plan='';
+const EX={web:['ex_web','ex_web'],casa:['ex_casa','ex_casa'],carro:['ex_car','ex_car'],moto:['ex_car','ex_car'],otro:['ex_otro','ex_otro'],comprador:['ex_buy','ex_buy']};
+const exl=()=>{const k=EX[sel];$('exw').hidden=!k;if(k){$('exl').textContent=T[L][k[0]];if(sel==='web'&&plan&&!$('ex').value)$('ex').value=plan}};
+window.pick=(v,p)=>{sel=v;if(p){plan=p;$('ex').value=p}else if(v!=='web'){$('ex').value=''}document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));exl();build()};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.v)});
+const lab=v=>T[L][{web:'o1',ia:'o2',cita:'o3',casa:'o4',carro:'o5',moto:'o6',otro:'o7',comprador:'o8'}[v]];
+const msg=()=>{const es=L==='es';const lines=[es?'Hola, vengo de su página de Boroughs Web Co.':'Hi, I found you through the Boroughs Web Co site.',(es?'Necesito: ':'I need: ')+lab(sel),(es?'Nombre: ':'Name: ')+$('nm').value.trim(),(es?'Teléfono: ':'Phone: ')+$('ph').value.trim()];if(!$('exw').hidden&&$('ex').value.trim())lines.push($('exl').textContent+': '+$('ex').value.trim());if($('bz').value.trim())lines.push((es?'Negocio/dirección: ':'Business/address: ')+$('bz').value.trim());if($('dt').value)lines.push((es?'Día preferido: ':'Preferred day: ')+$('dt').value);if($('ms').value.trim())lines.push($('ms').value.trim());return lines.join('\n')};
+const build=()=>{const m=msg();$('sms').href='sms:+12014564264?&body='+encodeURIComponent(m);$('mail').href='mailto:danidealba775@gmail.com?subject='+encodeURIComponent('Boroughs Web Co — '+lab(sel))+'&body='+encodeURIComponent(m)};
+const ok=e=>{if(!$('nm').value.trim()||!$('ph').value.trim()){if(e)e.preventDefault();$('err').textContent=L==='es'?'Pon tu nombre y tu teléfono.':'Please add your name and phone.';return false}$('err').textContent='';const o=$('out');o.textContent=msg();o.classList.add('on');return true};
+['nm','ph','bz','dt','ms','ex'].forEach(id=>$(id).addEventListener('input',build));
+$('sms').addEventListener('click',ok);$('mail').addEventListener('click',ok);
+$('cp').addEventListener('click',async()=>{if(!ok())return;try{await navigator.clipboard.writeText(msg());$('err').textContent=L==='es'?'Copiado. Pégalo en un texto o mensaje a (201) 456-4264.':'Copied. Paste it into a text or message to (201) 456-4264.'}catch(e){$('err').textContent=L==='es'?'Copia el texto de abajo.':'Copy the text below.'}});
+$('f').addEventListener('submit',e=>e.preventDefault());
+setL(L);
+}
+</script>
+</body>
+</html>
